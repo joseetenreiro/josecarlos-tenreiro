@@ -47,6 +47,7 @@ Dirección «Laboratorio», elegida el 30-nov-2026 frente a una editorial clara 
 ## Forma de trabajo
 
 - Ningún commit, push ni despliegue sin OK explícito de José Carlos.
+- **Sin línea `Co-Authored-By: Claude`** en los commits: José Carlos no quiere a Claude como colaborador en GitHub (historial reescrito el 1-dic-2026).
 - Antes de usar una API de Next, leer `node_modules/next/dist/docs/`: esta versión cambia cosas.
 - Textos en inglés y español siempre juntos: no se añade una clave a un idioma sin el otro.
 - El disco D: es externo y exFAT: git necesita `safe.directory` para este repo.
