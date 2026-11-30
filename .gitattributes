@@ -1,0 +1,5 @@
+# Normaliza los saltos de linea: LF en el repositorio y en el arbol de
+# trabajo, sea cual sea el sistema operativo o la configuracion local.
+# Sin esto, un editor en Windows puede reescribir el arbol entero a CRLF
+# y producir un diff fantasma de miles de lineas.
+* text=auto eol=lf

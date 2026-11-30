@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta B · Laboratorio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #12161c;
+    --panel-2: #171c23;
+    --line: #232a33;
+    --text: #e7eaee;
+    --muted: #8d97a5;
+    --accent: #6ef2c0;
+    --accent-dim: rgba(110, 242, 192, .14);
+    --warn: #ffb547;
+    --head: "Space Grotesk", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --page: 1200px;
+    --gutter: clamp(16px, 4vw, 40px);
+    --r: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--body); }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+  .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .label b { color: var(--accent); font-weight: 500; }
+
+  header.site { position: sticky; top: 0; z-index: 10; background: rgba(11, 13, 16, .78); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { font-family: var(--mono); font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .brand i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  nav.main { display: flex; align-items: center; gap: 26px; }
+  nav.main a { text-decoration: none; color: var(--muted); font-size: 14px; }
+  nav.main a:hover { color: var(--text); }
+  .lang { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; font-family: var(--mono); font-size: 12px; }
+  .lang button { border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 999px; cursor: pointer; font: inherit; }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: #06231a; }
+
+  /* Hero con osciloscopio */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  #scope { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 50%, rgba(11,13,16,.92) 0%, rgba(11,13,16,.55) 55%, rgba(11,13,16,.2) 100%); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: clamp(64px, 12vw, 150px); padding-bottom: clamp(48px, 8vw, 96px); }
+  .hero h1 { font-family: var(--head); font-weight: 600; font-size: clamp(44px, 7.4vw, 104px); line-height: .98; letter-spacing: -.035em; margin: 20px 0 24px; max-width: 11em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); max-width: 36em; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; font-weight: 500; background: var(--panel); cursor: pointer; color: var(--text); font-family: var(--body); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06231a; }
+  .btn:hover { border-color: var(--accent); }
+  .readouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-top: clamp(48px, 7vw, 80px); }
+  .readouts div { background: rgba(18, 22, 28, .9); padding: 16px 18px; }
+  .readouts strong { display: block; font-family: var(--mono); font-weight: 500; font-size: clamp(17px, 2.2vw, 28px); color: var(--text); margin-top: 6px; white-space: nowrap; }
+  .readouts strong em { font-style: normal; color: var(--accent); }
+
+  /* Proyectos bento */
+  section.block { padding: clamp(64px, 9vw, 112px) 0 0; }
+  .block-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; }
+  .block-head h2 { font-family: var(--head); font-weight: 600; font-size: clamp(30px, 4vw, 52px); letter-spacing: -.02em; margin: 8px 0 0; line-height: 1.05; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; text-decoration: none; display: flex; flex-direction: column; transition: border-color .25s, transform .25s; }
+  .card:hover { border-color: rgba(110, 242, 192, .5); transform: translateY(-2px); }
+  .card.big { grid-column: span 4; }
+  .card.side { grid-column: span 2; }
+  .card.wide { grid-column: span 6; flex-direction: row; }
+  .card .media { position: relative; background: #fff; aspect-ratio: 16/9; overflow: hidden; }
+  .card.side .media { aspect-ratio: 4/3; }
+  .card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .card:hover .media img { transform: scale(1.04); }
+  .chip { position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 999px; background: rgba(11,13,16,.82); border: 1px solid var(--line); color: var(--text); display: inline-flex; gap: 6px; align-items: center; }
+  .chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .card .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { font-family: var(--head); font-weight: 600; font-size: clamp(21px, 2vw, 27px); line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+  .card p { color: var(--muted); margin: 0; font-size: 15px; }
+  .readout { display: flex; align-items: baseline; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; margin-top: auto; }
+  .readout strong { font-size: 22px; color: var(--accent); font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+  .wip .scan { flex: 0 0 42%; position: relative; background: var(--panel-2); border-right: 1px solid var(--line); min-height: 220px; overflow: hidden;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; }
+  .wip .scan::after { content: ""; position: absolute; left: 0; right: 0; height: 40%; top: -40%; background: linear-gradient(transparent, var(--accent-dim), transparent); animation: scan 3.2s linear infinite; }
+  .wip .scan span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: var(--warn); letter-spacing: .14em; }
+  @keyframes scan { to { top: 100%; } }
+
+  .mock-divider { margin: clamp(80px, 10vw, 128px) 0 0; border-top: 1px dashed var(--accent); border-bottom: 1px dashed var(--accent); color: var(--accent); text-align: center; padding: 12px 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* Página de proyecto */
+  .case { display: grid; grid-template-columns: 330px 1fr; gap: clamp(24px, 4vw, 48px); padding-top: clamp(48px, 7vw, 88px); }
+  .sheet { position: sticky; top: 84px; align-self: start; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+  .sheet h1 { font-family: var(--head); font-weight: 600; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; margin: 10px 0 12px; }
+  .sheet p { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .sheet dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .sheet dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .sheet dd { margin: 0; }
+  .sheet .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .stage { display: flex; flex-direction: column; gap: 16px; }
+  .player { position: relative; aspect-ratio: 16/9; background: #000; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .player img { width: 100%; height: 100%; object-fit: contain; }
+  .player .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 14px; align-items: center; padding: 14px 18px; background: linear-gradient(transparent, rgba(0,0,0,.85)); font-family: var(--mono); font-size: 12px; }
+  .player .bigplay { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); border: 0; display: grid; place-items: center; flex: none; cursor: pointer; }
+  .player .bigplay::before { content: ""; border-left: 14px solid #06231a; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+  .player .track { flex: 1; height: 3px; background: rgba(255,255,255,.25); border-radius: 2px; }
+  .console { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel); }
+  .console-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 6px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .console-stage { aspect-ratio: 16/10; display: grid; place-items: center; text-align: center; padding: 24px; background: radial-gradient(circle at 50% 50%, var(--accent-dim), transparent 60%); }
+  .console-stage p { color: var(--muted); font-size: 14px; max-width: 26em; margin: 14px auto 0; }
+  .console iframe { width: 100%; aspect-ratio: 16/10; border: 0; display: block; background: #fff; }
+  .note { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .figs figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; }
+  .figs img { background: #fff; border-radius: 4px; }
+  .figs figcaption { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  .prose h2 { font-family: var(--head); font-weight: 600; font-size: 26px; letter-spacing: -.01em; margin: 32px 0 10px; }
+  .prose p { color: #c4cad3; margin: 0 0 14px; max-width: 42em; }
+
+  footer.site { margin-top: clamp(80px, 10vw, 128px); border-top: 1px solid var(--line); padding: 28px 0 44px; }
+  footer.site .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  footer.site a { text-decoration: none; }
+  footer.site a:hover { color: var(--accent); }
+
+  @media (max-width: 960px) {
+    .card.big, .card.side { grid-column: span 6; }
+    .card.wide { flex-direction: column; }
+    .wip .scan { flex-basis: auto; border-right: 0; border-bottom: 1px solid var(--line); min-height: 160px; }
+    .readouts { grid-template-columns: 1fr 1fr; }
+    .case { grid-template-columns: 1fr; }
+    .sheet { position: static; }
+  }
+  @media (max-width: 640px) {
+    nav.main a { display: none; }
+    .figs { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#"><i></i>jose.tenreiro</a>
+    <nav class="main" aria-label="Main">
+      <a href="#work" data-es="Proyectos">Work</a>
+      <a href="#" data-es="Sobre mí">About</a>
+      <a href="#" data-es="Contacto">Contact</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="label"><b>●</b> <span data-es="Ingeniero de Telecomunicación · ML · Madrid">Telecom engineer · ML · Madrid</span></div>
+      <h1 data-es-html="Entra señal.<br><span>Sale una decisión.</span>">Signals in.<br><span>Decisions out.</span></h1>
+      <p data-es="Soy José Carlos Tenreiro. Construyo modelos de Machine Learning sobre señales de radio y los convierto en aplicaciones que cualquiera puede probar. Máster MUIT (intensificación ML), ETSIT-UPM.">I'm José Carlos Tenreiro. I build machine learning models on radio signals and turn them into apps anyone can try. MUIT master's, machine learning track, ETSIT-UPM.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work" data-es="Ver proyectos">See projects</a>
+        <a class="btn" href="#" data-es="Descargar CV">Download CV</a>
+      </div>
+      <div class="readouts">
+        <div><span class="label" data-es="Nota TFG">Thesis grade</span><strong><em>10</em>/10</strong></div>
+        <div><span class="label" data-es="Acierto @ 18 dB">Accuracy @ 18 dB</span><strong><em>90.3</em> %</strong></div>
+        <div><span class="label" data-es="Seguimiento">Tracking rate</span><strong>27.8 → <em>61.1</em> %</strong></div>
+        <div><span class="label" data-es="Busco">Open to</span><strong data-es="Prácticas IA gen.">GenAI internship</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="work">
+      <div class="block-head">
+        <div><div class="label" data-es="Proyectos · 03">Projects · 03</div><h2 data-es="Lo que he construido">What I've built</h2></div>
+      </div>
+      <div class="bento">
+        <a class="card big" href="#case">
+          <div class="media">
+            <img src="https://raw.githubusercontent.com/joseetenreiro/ISAC-Simulation-Framework-5G/HEAD/docs/readme/piotrkowskaStreetCanyon-bistatic-playback.gif" alt="Bistatic ISAC playback in a street canyon">
+            <span class="chip"><i></i><span data-es="Intro · 1:45 · Demo interactiva">Intro · 1:45 · Interactive demo</span></span>
+          </div>
+          <div class="body">
+            <div class="label" data-es="MATLAB · TFG">MATLAB · Bachelor's thesis</div>
+            <h3 data-es="Redes 5G que también funcionan como radar">5G networks that double as radar</h3>
+            <p data-es="Simulador ISAC sobre calles reales de OpenStreetMap: detección CFAR, clustering DBSCAN y seguimiento multiobjetivo.">An ISAC simulator on real OpenStreetMap streets: CFAR detection, DBSCAN clustering and multi-target tracking.</p>
+            <div class="tags"><span>5G NR</span><span>CFAR</span><span>DBSCAN</span><span>JIPDA</span></div>
+            <div class="readout"><span data-es="SEGUIMIENTO">TRACKING</span><strong>27.8 → 61.1 %</strong><span data-es="· nota 10/10">· graded 10/10</span></div>
+          </div>
+        </a>
+        <a class="card side" href="#case">
+          <div class="media">
+            <img src="https://raw.githubusercontent.com/joseetenreiro/snr-aware-modulation-classification/HEAD/reports/figures/accuracy_vs_snr_validation_test.png" alt="Accuracy versus SNR">
+            <span class="chip"><i></i><span data-es="Demo en vivo">Live demo</span></span>
+          </div>
+          <div class="body">
+            <div class="label">Python · ML</div>
+            <h3 data-es="Clasificación de señales de radio">SNR-aware signal classification</h3>
+            <p data-es="Qué modulación llega, y por qué el modelo falla cuando manda el ruido.">Which modulation is arriving — and why the model fails when noise wins.</p>
+            <div class="readout"><span>ACC@18dB</span><strong>90.3 %</strong></div>
+          </div>
+        </a>
+        <div class="card wide wip">
+          <div class="scan"><span data-es="EN CURSO">IN PROGRESS</span></div>
+          <div class="body">
+            <div class="label" data-es="Python · Agentes LLM · Equipo · IndesIAhack 2026">Python · LLM agents · Team · IndesIAhack 2026</div>
+            <h3 data-es="Auditoría normativa con agentes · Reto Airbus">Compliance auditing with AI agents · Airbus challenge</h3>
+            <p data-es="Un grafo de agentes en LangGraph revisa documentación de seguridad aeronáutica frente a Part-IS, verifica cada cita y deja la decisión final a una persona.">A LangGraph agent graph audits aerospace security documents against Part-IS, verifies every citation and leaves the final call to a human reviewer.</p>
+            <div class="tags"><span>LangGraph</span><span>Pydantic</span><span>OCR</span><span>Human-in-the-loop</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mock-divider" id="case">Maqueta · página de proyecto</div>
+
+  <div class="wrap">
+    <section class="case">
+      <aside class="sheet">
+        <div class="label"><a href="#work" data-es="← Proyectos">← Work</a></div>
+        <h1 data-es="Clasificación de señales de radio">SNR-aware signal classification</h1>
+        <p data-es="Clasificador de modulaciones sobre señales I/Q que explica cómo cambia su rendimiento con el ruido.">A modulation classifier for I/Q signals that explains how its performance changes with noise.</p>
+        <dl>
+          <dt data-es="Año">Year</dt><dd>2026</dd>
+          <dt data-es="Rol">Role</dt><dd data-es="Proyecto individual">Solo project</dd>
+          <dt>Stack</dt><dd>Python · scikit-learn · Streamlit</dd>
+          <dt data-es="Datos">Data</dt><dd>RadioML 2016.10A</dd>
+          <dt data-es="Mejor">Best</dt><dd style="color:var(--accent);font-family:var(--mono)">90.3 % @ 18 dB</dd>
+        </dl>
+        <div class="btns"><a class="btn primary" href="#demo" data-es="Probar demo">Try demo</a><a class="btn" href="#" data-es="Código ↗">Code ↗</a></div>
+      </aside>
+      <div class="stage">
+        <div class="player">
+          <img src="https://raw.githubusercontent.com/joseetenreiro/snr-aware-modulation-classification/HEAD/reports/figures/confusion_matrix_18db.png" alt="">
+          <div class="bar"><button class="bigplay" aria-label="Play intro video"></button><span>0:00 / 1:20</span><span class="track"></span><span>CC EN/ES</span></div>
+        </div>
+        <div class="console" id="demo">
+          <div class="console-top"><span class="dots"><i></i><i></i><i></i></span><span>demo · streamlit</span><span style="color:var(--accent)">● ready</span></div>
+          <div class="console-stage" id="demoStage">
+            <div>
+              <button class="btn primary" type="button" id="loadDemo" data-es="▶ Ejecutar demo">▶ Run live demo</button>
+              <p data-es="Elige una modulación y un nivel de ruido y mira qué predice el modelo. Se carga solo al pulsar.">Pick a modulation and a noise level and see the model's prediction. Loads only when you click.</p>
+            </div>
+          </div>
+        </div>
+        <div class="note" data-es="La primera carga puede tardar unos segundos si la app estaba en reposo.">First load can take a few seconds if the app was asleep.</div>
+        <div class="prose">
+          <h2 data-es="Problema">Problem</h2>
+          <p data-es="Un receptor tiene que saber qué tipo de señal le llega antes de decodificarla. Con ruido, las modulaciones parecidas se confunden.">A receiver has to know what kind of signal it is getting before decoding it. With noise, similar modulations blur together.</p>
+          <h2 data-es="Resultados">Results</h2>
+        </div>
+        <div class="figs">
+          <figure><img src="https://raw.githubusercontent.com/joseetenreiro/snr-aware-modulation-classification/HEAD/reports/figures/feature_engineering_improvement.png" alt=""><figcaption data-es="FIG 2 · mejora tras una variable física nueva">FIG 2 · gain after one new physical feature</figcaption></figure>
+          <figure><img src="https://raw.githubusercontent.com/joseetenreiro/snr-aware-modulation-classification/HEAD/reports/figures/circular_moment_qpsk_vs_8psk_18db.png" alt=""><figcaption data-es="FIG 3 · QPSK frente a 8PSK">FIG 3 · QPSK vs 8PSK</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© José Carlos Tenreiro Arias · Madrid</span>
+    <span><a href="#">email</a> · <a href="#">linkedin</a> · <a href="#">github</a></span>
+  </div>
+</footer>
+
+<script>
+  // Osciloscopio: portadora modulada + espectro OFDM de fondo
+  (function () {
+    const c = document.getElementById("scope"), ctx = c.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w, h, t = 0;
+    function size() { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); w = r.width; h = r.height; }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(35,42,51,.7)"; ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      const n = 64, bw = w / n;
+      for (let k = 0; k < n; k++) { const a = .35 + .25 * Math.sin(k * .7 + t * 1.3) + .15 * Math.sin(k * 2.1 - t * .8); ctx.fillStyle = "rgba(110,242,192,.07)"; ctx.fillRect(k * bw + 2, h - a * h * .55, bw - 4, a * h * .55); }
+      const lines = [[.5, 1, .9, 1], [.62, .6, 1.7, .35]];
+      for (const [yc, amp, f, alpha] of lines) {
+        ctx.beginPath(); ctx.lineWidth = 2; ctx.strokeStyle = `rgba(110,242,192,${alpha})`;
+        for (let x = 0; x <= w; x += 3) { const env = .55 + .45 * Math.sin(x * .004 + t * .9); const y = h * yc + Math.sin(x * .045 * f - t * 4) * env * 46 * amp; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.shadowColor = "rgba(110,242,192,.6)"; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0;
+      }
+      t += .016; if (!reduce) requestAnimationFrame(frame);
+    }
+    size(); addEventListener("resize", size); frame();
+  })();
+
+  document.getElementById("loadDemo").addEventListener("click", () => {
+    document.getElementById("demoStage").outerHTML = '<iframe title="Live demo" src="https://snr-aware-modulation-classification-5edwynqwb64ftphsgp3gxt.streamlit.app/?embed=true"></iframe>';
+  });
+
+  document.querySelectorAll("[data-es],[data-es-html]").forEach(el => { el.dataset.en = el.innerHTML; });
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+    const es = b.dataset.lang === "es";
+    document.documentElement.lang = b.dataset.lang;
+    document.querySelectorAll(".lang button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("[data-es],[data-es-html]").forEach(el => { el.innerHTML = es ? (el.dataset.esHtml || el.dataset.es) : el.dataset.en; });
+  }));
+</script>
+</body>
+</html>
