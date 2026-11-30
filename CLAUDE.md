@@ -33,6 +33,13 @@ npm run lint
 - Vídeos en `public/videos/<slug>.mp4` con su portada `<slug>-cover.jpg` (si se cambia una imagen, cambiar también su nombre: la caché de imágenes de Next la sirve por URL). Se copian con `-c copy -movflags +faststart` (sin recomprimir, para que empiecen a reproducirse antes de descargarse enteros). ffmpeg no está en el PATH: está en el paquete Python `imageio_ffmpeg` (`python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`).
 - Foto de «Sobre mí»: `public/images/jose-tenreiro.jpg`.
 
+## SEO y despliegue
+
+- URL pública: `getSiteUrl()` en `src/lib/site.ts` (`NEXT_PUBLIC_SITE_URL`, si no `VERCEL_PROJECT_PRODUCTION_URL`, si no `https://josecarlos-tenreiro.vercel.app`). Nunca se lee de la petición.
+- Cada página exporta `alternates: pageAlternates(locale, path)`: canónica + hreflang en/es + `x-default` (inglés). Una página nueva tiene que hacerlo también y añadirse a `staticPaths` si es fija.
+- `src/app/sitemap.ts`, `robots.ts` e `icon.svg` viven en la raíz de `app/`; el proxy no los toca porque llevan extensión. La imagen para redes es `[lang]/opengraph-image.tsx` (con `next/og`, cada `<div>` con varios hijos necesita `display: flex`); las páginas de proyecto usan la portada de su vídeo.
+- Despliegue previsto: repo público `josecarlos-tenreiro` en GitHub, importado en Vercel (cuenta personal, scope `jose15-faeb`). El conector de Vercel no tiene acceso a ese scope.
+
 ## Sistema visual
 
 Dirección «Laboratorio», elegida el 30-nov-2026 frente a una editorial clara (ambas maquetas en `maquetas/`). Fondo oscuro de osciloscopio, acento verde fósforo `--accent`, Space Grotesk en titulares, Inter en texto y JetBrains Mono en datos. Animaciones respetan `prefers-reduced-motion`. Las figuras con fondo blanco se enmarcan sobre blanco (`.card__media`).

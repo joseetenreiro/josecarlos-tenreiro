@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { CopyButton } from "@/components/CopyButton";
 import { phoneHref, profile } from "@/content/profile";
-import { getDictionary } from "@/i18n/dictionaries";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { pageAlternates } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getDictionary();
-  return { title: t.contact.title, description: t.contact.lede };
+  const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
+  return { title: t.contact.title, description: t.contact.lede, alternates: pageAlternates(locale, "/contact") };
 }
 
 export default async function ContactPage() {

@@ -5,6 +5,7 @@ import { ZoomImage } from "@/components/ZoomImage";
 import { getProject, projects, type Figure } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { pageAlternates } from "@/lib/site";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -14,7 +15,18 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
   const [{ slug }, locale] = await Promise.all([params, getLocale()]);
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.title[locale], description: project.summary[locale] };
+  return {
+    title: project.title[locale],
+    description: project.summary[locale],
+    alternates: pageAlternates(locale, `/work/${slug}`),
+    // La portada del vídeo es la imagen al compartir el enlace del proyecto.
+    openGraph: {
+      type: "article",
+      title: project.title[locale],
+      description: project.summary[locale],
+      ...(project.cover && { images: [{ url: project.cover.src, width: 1280, height: 720, alt: project.cover.alt[locale] }] }),
+    },
+  };
 }
 
 type Labels = { enlarge: string; close: string };

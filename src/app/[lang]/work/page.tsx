@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { ProjectRow } from "@/components/ProjectRow";
 import { projects } from "@/content/projects";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { pageAlternates } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getDictionary();
-  return { title: t.work.title, description: t.work.lede };
+  const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
+  return { title: t.work.title, description: t.work.lede, alternates: pageAlternates(locale, "/work") };
 }
 
 export default async function WorkPage() {

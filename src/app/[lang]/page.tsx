@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectRow } from "@/components/ProjectRow";
 import { Scope } from "@/components/Scope";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { pageAlternates } from "@/lib/site";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { alternates: pageAlternates(await getLocale()) };
+}
 
 export default async function HomePage() {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);

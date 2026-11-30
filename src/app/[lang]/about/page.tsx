@@ -4,10 +4,11 @@ import { InterestViz, SignalChain } from "@/components/AboutVisuals";
 import { Scope } from "@/components/Scope";
 import { profile } from "@/content/profile";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { pageAlternates } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getDictionary();
-  return { title: t.about.title, description: t.about.lede };
+  const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
+  return { title: t.about.title, description: t.about.lede, alternates: pageAlternates(locale, "/about") };
 }
 
 export default async function AboutPage() {
