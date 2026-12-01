@@ -37,7 +37,7 @@ export const es: Dictionary = {
   work: {
     title: "Proyectos",
     lede:
-      "Proyectos de radar, procesado de señal y machine learning. Cada uno tiene un vídeo corto de introducción y una demo para probar.",
+      "Proyectos de radar, procesado de señal y machine learning. Cada uno tiene un vídeo corto de introducción y, cuando la hay, una demo para probar.",
     inProgress: "En curso",
     liveDemo: "Demo en vivo",
     caseStudy: "Ver proyecto",
@@ -71,7 +71,7 @@ export const es: Dictionary = {
     body: [
       "Lo que más me atrae es la ingeniería de sistemas: cómo se construye un radar, una red de sensado o un enlace de radio, y cómo cada bloque —la forma de onda, las antenas, la detección, el seguimiento— condiciona el resultado. Mi TFG fue justo eso: usar una señal 5G como radar para detectar y seguir vehículos en calles reales.",
       "Veo el machine learning como un medio, no como un fin. Es lo que permite que estos sistemas decidan mejor a partir de datos con ruido: reconocer qué señal hay en el aire, separar los objetivos reales del clutter o seguirlos mientras se mueven. Por eso elegí la intensificación en Machine Learning del máster.",
-      "Pasé un curso completo de Erasmus+ en la Universidad Tecnológica de Łódź, en Polonia, donde hice el TFG en inglés. Me gusta convertir los modelos en herramientas que otros puedan usar; por eso cada proyecto de esta web tiene una demo.",
+      "Pasé un curso completo de Erasmus+ en la Universidad Tecnológica de Łódź, en Polonia, donde hice el TFG en inglés. Me gusta convertir los modelos en herramientas que otros puedan usar, como la demo de mi clasificador de señales de radio.",
     ],
     chainTitle: "De la antena a la decisión",
     chain: [

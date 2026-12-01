@@ -37,7 +37,7 @@ export const en = {
   work: {
     title: "Work",
     lede:
-      "Projects across radar, signal processing and machine learning. Each one has a short intro video and a demo you can try.",
+      "Projects across radar, signal processing and machine learning. Each one has a short intro video and, where available, a demo you can try.",
     inProgress: "In progress",
     liveDemo: "Live demo",
     caseStudy: "Case study",
@@ -71,7 +71,7 @@ export const en = {
     body: [
       "What draws me most is systems engineering: how a radar, a sensing network or a radio link is put together, and how each block — waveform, antennas, detection, tracking — shapes the final result. My bachelor's thesis was exactly that: using a 5G signal as a radar to detect and follow vehicles on real streets.",
       "I see machine learning as a means, not an end. It's what lets these systems make better decisions from noisy data: recognising which signal is on the air, separating real targets from clutter, or following them as they move. That's why I chose the machine learning track of my master's.",
-      "I spent a full academic year on Erasmus+ at Łódź University of Technology, in Poland, where I wrote my thesis in English. I enjoy turning models into tools other people can use — which is why every project here comes with a demo.",
+      "I spent a full academic year on Erasmus+ at Łódź University of Technology, in Poland, where I wrote my thesis in English. I enjoy turning models into tools other people can use, like the live demo of my radio signal classifier.",
     ],
     chainTitle: "From the antenna to the decision",
     chain: [
