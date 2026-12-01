@@ -50,6 +50,7 @@ export const es: Dictionary = {
     statusDone: "Terminado",
     statusWip: "En curso",
     supervisors: "Tutores",
+    team: "Equipo",
     github: "GitHub",
     demo: "Demo en vivo",
     intro: "Vídeo de introducción",

@@ -50,6 +50,7 @@ export const en = {
     statusDone: "Completed",
     statusWip: "In progress",
     supervisors: "Supervisors",
+    team: "Team",
     github: "GitHub",
     demo: "Live demo",
     intro: "Intro video",

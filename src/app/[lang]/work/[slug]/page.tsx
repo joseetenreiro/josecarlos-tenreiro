@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
           </div>
           {project.credits && (
             <div>
-              <dt>{p.supervisors}</dt>
+              <dt>{project.creditsLabel === "team" ? p.team : p.supervisors}</dt>
               <dd className="case-meta__people">
                 {project.credits.map((c) => (
                   <span key={c.name}>{c.name} <small>· {c.role[locale]}</small></span>

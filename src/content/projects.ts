@@ -31,12 +31,14 @@ export type Project = {
   sections: { title: Localized<string>; body: Localized<string>; figure?: Figure }[];
   // Resto de imágenes, en la galería del final.
   gallery: Figure[];
-  // Tutores o compañeros que aparecen en la cabecera del proyecto.
+  // Tutores (por defecto) o equipo, en la cabecera del proyecto.
   credits?: { name: string; role: Localized<string> }[];
+  creditsLabel?: "supervisors" | "team";
 };
 
 const isac = "/projects/isac-5g-radar";
 const amc = "/projects/radio-signal-classification";
+const veld = "/projects/airbus-compliance-agents";
 
 // Orden = orden en la portada y en /work.
 export const projects: Project[] = [
@@ -317,41 +319,116 @@ export const projects: Project[] = [
   },
   {
     slug: "airbus-compliance-agents",
-    status: "in-progress",
+    status: "published",
     year: "2026",
     kind: {
-      en: "Python · LLM agents · Team · IndesIAhack 2026",
-      es: "Python · Agentes LLM · Equipo · IndesIAhack 2026",
+      en: "Python · LLM agents · Team of 5 · IndesIAhack 2026",
+      es: "Python · Agentes LLM · Equipo de 5 · IndesIAhack 2026",
     },
     title: {
       en: "Veld · Compliance auditing with AI agents · Airbus challenge",
       es: "Veld · Auditoría normativa con agentes · Reto Airbus",
     },
     summary: {
-      en: "A LangGraph agent graph audits aerospace security documents against Part-IS, verifies every citation and leaves the final call to a human reviewer.",
-      es: "Un grafo de agentes en LangGraph revisa documentación de seguridad aeronáutica frente a Part-IS, verifica cada cita y deja la decisión final a una persona.",
+      en: "Regulatory verification with the evidence in every warning: an agent graph audits aerospace security documents against Part-IS, and a person makes the final call.",
+      es: "Verificación normativa con la prueba en cada aviso: un grafo de agentes audita la documentación de seguridad aeronáutica frente a Part-IS y una persona toma la decisión final.",
     },
-    role: { en: "Team project · IndesIAhack 2026", es: "Proyecto en equipo · IndesIAhack 2026" },
-    tags: ["LangGraph", "RAG", "Pydantic", "OCR", "Streamlit", "Human-in-the-loop"],
+    role: { en: "Team project · Airbus / Altia challenge, IndesIAhack 2026", es: "Proyecto en equipo · Reto Airbus / Altia, IndesIAhack 2026" },
+    tags: ["LangGraph", "Pydantic", "Azure OpenAI", "OCR", "Vision", "Streamlit", "Human-in-the-loop"],
+    cover: {
+      src: "/videos/airbus-compliance-agents-cover.jpg",
+      alt: {
+        en: "Veld: AI auditing of aerospace cybersecurity documentation",
+        es: "Veld: auditoría con IA de la documentación de ciberseguridad aeronáutica",
+      },
+    },
+    badge: { en: "Video · 1:45", es: "Vídeo · 1:45" },
+    video: {
+      src: "/videos/airbus-compliance-agents.mp4",
+      poster: "/videos/airbus-compliance-agents-cover.jpg",
+      duration: "1:45",
+      subtitles: { en: "In Spanish", es: "En español" },
+      previewStart: 18,
+    },
     links: { repo: "https://github.com/nicoheernandez/Veld-Reto-Airbus" },
-    highlights: [],
+    creditsLabel: "team",
+    credits: [
+      { name: "Hugo Valea", role: { en: "PDF reading, tables, OCR and supplier declarations", es: "Lectura de PDF, tablas, OCR y declaraciones de proveedores" } },
+      { name: "Nicolás Hernández Martín", role: { en: "Regulation, LLM auditor and Veld's AI assistant", es: "Normativa, auditor LLM y asistente de IA de Veld" } },
+      { name: "Gonzalo Leis Varela", role: { en: "Code rules, registers and the first version of Veld", es: "Reglas en código, registros y primera versión de Veld" } },
+      { name: "José Carlos Tenreiro", role: { en: "Evaluation with the official kit, figure vision and the report", es: "Evaluación con el kit oficial, visión de figuras y la memoria" } },
+      { name: "Francisco Martínez Ortiz", role: { en: "Graph, traceability, critic, human review and Veld's interface", es: "Grafo, trazabilidad, crítico, revisión humana e interfaz de Veld" } },
+    ],
+    highlights: [
+      { value: { en: "0.72", es: "0,72" }, label: { en: "F1 on the organisers' hidden test, with documents Veld had never seen · 93 % precision", es: "F1 en el test oculto de la organización, con documentos que Veld no había visto · 93 % de precisión" } },
+      { value: { en: "6.5 min", es: "6,5 min" }, label: { en: "To audit the 75 PDFs (570 pages) from scratch, with no cache", es: "Para auditar los 75 PDF (570 páginas) en frío, sin caché" } },
+      { value: { en: "≤ $0.10", es: "≤ 0,10 $" }, label: { en: "Per document: under $500 to audit 5,000", es: "Por documento: menos de 500 $ para auditar 5.000" } },
+      { value: { en: "17 / 17", es: "17 / 17" }, label: { en: "Identical findings after rewriting the documents with other tables, IDs and wording", es: "Hallazgos idénticos al reescribir los documentos con otras tablas, identificadores y redacción" } },
+    ],
     sections: [
       {
-        title: { en: "The challenge", es: "El reto" },
+        title: { en: "Mandatory, and checked by hand", es: "Obligatorio, y revisado a mano" },
         body: {
-          en: "The Airbus challenge at IndesIAhack 2026: automatically audit the security documentation of a fictional aerospace company against Part-IS (EU Regulation 2023/203) and a corporate standard, reporting every defect with its exact location and evidence.",
-          es: "El reto de Airbus en IndesIAhack 2026: auditar automáticamente la documentación de seguridad de una empresa aeronáutica ficticia frente a Part-IS (Reglamento UE 2023/203) y un estándar corporativo, señalando cada defecto con su ubicación exacta y su evidencia.",
+          en: "Part-IS, the EU information-security rule for aviation, has been mandatory for design and production organisations since October 2025, and for the rest of the sector since February 2026. Every inspection requires proving compliance, and today that means reading and cross-checking documents by hand: in the Airbus / Altia challenge at IndesIAhack 2026, 75 PDFs and 570 pages of a fictional company, with planted defects of five types hidden in prose, tables, scans and diagrams. At an organisation like Airbus, according to the mentors, it is around 5,000 documents.",
+          es: "Part-IS, la norma europea de seguridad de la información en aviación, es obligatoria para las organizaciones de diseño y producción desde octubre de 2025, y para el resto del sector desde febrero de 2026. Cada inspección exige demostrarla, y hoy eso se hace leyendo y cruzando documentos a mano: en el reto de Airbus / Altia del IndesIAhack 2026, 75 PDF y 570 páginas de una empresa ficticia, con defectos plantados de cinco tipos escondidos en prosa, tablas, escaneados y diagramas. En una organización como Airbus, según los mentores, son del orden de 5.000 documentos.",
         },
       },
       {
-        title: { en: "Our approach", es: "Nuestro enfoque" },
+        title: { en: "Read, check, flag, decide", es: "Lee, comprueba, señala, decide" },
         body: {
-          en: "A graph of agents reads the PDFs, checks each requirement against the regulation and passes the findings through deterministic rules, citation verification and a critic before a human reviews them. Anything that can be computed — dates, deadlines, risk scores — is computed with code, not left to the language model.",
-          es: "Un grafo de agentes lee los PDF, contrasta cada requisito con la norma y pasa los hallazgos por reglas deterministas, verificación de citas y un crítico antes de que los revise una persona. Todo lo que se puede calcular —fechas, plazos, puntuaciones de riesgo— se calcula con código, no se deja al modelo de lenguaje.",
+          en: "Veld reads the whole folder of PDFs — text, tables, figures and scanned pages. It checks with code whatever can be calculated (deadlines, dates, versions) and uses AI for what has to be interpreted. It flags every possible defect with its exact location, the literal quote and the clause it breaks, and no quote counts unless it is found in the original. What can be calculated, code calculates; what has to be read, the AI reads; what has to be decided, a person decides.",
+          es: "Veld lee toda la carpeta de PDF: texto, tablas, figuras y páginas escaneadas. Comprueba con código lo que se puede calcular (plazos, fechas, versiones) y usa la IA para lo que hay que interpretar. Señala cada posible defecto con su ubicación exacta, la cita literal y la cláusula que incumple, y ninguna cita vale si no aparece en el original. Lo que se puede calcular lo calcula el código; lo que hay que leer lo lee la IA; lo que hay que decidir lo decide una persona.",
+        },
+        figure: {
+          src: `${veld}/veld-exact-sentence.jpg`, width: 1600, height: 900,
+          alt: { en: "Veld highlighting the exact failing sentence in the original document", es: "Veld resaltando la frase exacta que falla en el documento original" },
+          caption: { en: "From the clause to the exact sentence: filter by clause, open a warning and the failing sentence appears highlighted.", es: "De la cláusula a la frase exacta: filtras por cláusula, abres el aviso y la frase que falla aparece resaltada." },
+        },
+      },
+      {
+        title: { en: "A person has the last word", es: "La última palabra es de una persona" },
+        body: {
+          en: "Veld flags; the person decides. Each warning is approved, rejected or corrected from the keyboard, and no warning is ever approved on its own — not even in batch mode. The review log records who decided, when and with which evidence, so any inspector can repeat the reasoning. The rules run locally, and Azure does not use the documents to train models. Responsibility stays with people; Veld makes it provable.",
+          es: "Veld señala; la persona decide. Cada aviso se aprueba, se rechaza o se corrige con el teclado, y ningún aviso se aprueba solo, ni siquiera en el modo por lotes. El registro de revisión guarda quién decidió, cuándo y con qué prueba, así que cualquier inspector puede repetir el razonamiento. Las reglas corren en local y Azure no usa los documentos para entrenar modelos. La responsabilidad sigue siendo de las personas; Veld hace que se pueda demostrar.",
+        },
+        figure: {
+          src: `${veld}/veld-decide.jpg`, width: 1600, height: 900,
+          alt: { en: "Reviewing a warning in Veld: approve, reject or correct", es: "Revisión de un aviso en Veld: aprobar, rechazar o corregir" },
+          caption: { en: "You have the last word: A approves, R rejects, C corrects. Every decision is signed with your name and the time.", es: "Tú tienes la última palabra: A aprueba, R rechaza, C corrige. Cada decisión queda con tu nombre y la hora." },
+        },
+      },
+      {
+        title: { en: "Built to hold up", es: "Hecho para aguantar" },
+        body: {
+          en: "Scanned documents were degraded on purpose — rotated, noisy, blurred, compressed and stamped — and Veld still located 170, 168, 154 and 139 of 171 defects as the damage increased, and 57 in the extreme case at 100 dpi. Rewriting the documents with other tables, identifiers and wording gave 17 identical findings out of 17: it does not depend on fixed details of this corpus. It also catches hidden instructions aimed at the AI, and each decision stores the fingerprint of the previous one, so tampering with the history shows. Document by document, in parallel and with caching, cost grows in line with volume: 2.8 million tokens in 365 calls, 94 % of them reused.",
+          es: "Los escaneados se estropearon a propósito —girados, con ruido, desenfoque, compresión y sellos— y Veld siguió localizando 170, 168, 154 y 139 de 171 defectos a medida que crecía el daño, y 57 en el caso extremo a 100 ppp. Al reescribir los documentos con otras tablas, identificadores y redacción, los hallazgos fueron idénticos en 17 de 17: no depende de detalles fijos de este corpus. También detecta órdenes escondidas para la IA, y cada decisión guarda la huella de la anterior, así que si alguien retoca el historial se nota. Documento a documento, en paralelo y con caché, el coste crece en línea con el volumen: 2,8 millones de tokens en 365 llamadas, el 94 % reutilizados.",
+        },
+        figure: {
+          src: `${veld}/veld-tricky-documents.jpg`, width: 1600, height: 900,
+          alt: { en: "Hidden instructions for the AI detected, and a tamper-evident review history", es: "Órdenes escondidas para la IA detectadas e historial de revisión a prueba de retoques" },
+          caption: { en: "Ready for tricky documents: hidden instructions for the AI are detected, and the SHA-256 chain shows if anyone edits the history.", es: "Preparado para documentos con trampa: se detectan órdenes escondidas para la IA y la cadena SHA-256 delata si alguien retoca el historial." },
+        },
+      },
+      {
+        title: { en: "My part: measuring whether we were on track", es: "Mi parte: medir si íbamos bien" },
+        body: {
+          en: "My role in the team was evaluation. I set up the organisers' official kit and measured every change against the scorer: a change only went in if the F1 did not drop. I built the script that measures how much of the answer key the extraction reaches, by document family and channel; measured Azure latency and quotas to size how many calls could run at once; and gave each teammate the list of their misses and false positives. I also built the vision step that reads figures and diagrams so the auditor can catch figures that contradict the text, ran the timed cold rehearsal and wrote the report. On the development key the system reached an F1 of 0.994; on the organisers' hidden test, with documents it had never seen, 0.72 with 93 % precision — the number that matters, and the gap we documented.",
+          es: "Mi papel en el equipo fue la evaluación. Puse en marcha el kit oficial de la organización y medí cada cambio con su puntuador: un cambio solo entraba si no bajaba el F1. Hice el script que mide qué parte de la clave alcanza la extracción, por familia de documento y por canal; medí la latencia y las cuotas de Azure para decidir cuántas llamadas lanzar a la vez, y le pasé a cada compañero la lista de sus fallos y falsos positivos. También construí la visión que lee figuras y diagramas, para que el auditor detecte figuras que contradicen el texto, hice el ensayo cronometrado en frío y escribí la memoria. Con la clave de desarrollo el sistema llegó a un F1 de 0,994; en el test oculto de la organización, con documentos que nunca había visto, a 0,72 con un 93 % de precisión: la cifra que cuenta, y la diferencia que dejamos documentada.",
         },
       },
     ],
-    gallery: [],
+    gallery: [
+      {
+        src: `${veld}/veld-traffic-light.jpg`, width: 1600, height: 900,
+        alt: { en: "Per-document traffic light summary in Veld", es: "Resumen con semáforo por documento en Veld" },
+        caption: { en: "A traffic light for every document: green, read fine; amber, worth checking; red, problems reading it.", es: "Un semáforo para cada documento: verde, se ha leído bien; ámbar, conviene revisarlo; rojo, hubo problemas al leerlo." },
+      },
+      {
+        src: `${veld}/veld-assistant.jpg`, width: 1600, height: 900,
+        alt: { en: "Veld's AI assistant explaining a warning", es: "El asistente de IA de Veld explicando un aviso" },
+        caption: { en: "Questions? The assistant explains each warning and proposes how to fix it, using only the evidence it has.", es: "¿Dudas? El asistente explica cada aviso y propone cómo corregirlo, usando solo la prueba que tiene." },
+      },
+    ],
   },
 ];
 
