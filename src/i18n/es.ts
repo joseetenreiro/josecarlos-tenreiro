@@ -14,16 +14,16 @@ export const es: Dictionary = {
     language: "Idioma",
   },
   home: {
-    eyebrow: "Ingeniero de Telecomunicación · Radar y ML · Madrid",
-    titleLine1: "Entra señal.",
-    titleLine2: "Sale una decisión.",
+    eyebrow: "De la antena a la decisión · Madrid",
+    titleLine1: "Ingeniería de Telecomunicación.",
+    titleLine2: "Radar y machine learning.",
     lede:
-      "Soy José Carlos Tenreiro. Trabajo en sistemas de radar, sensado y comunicaciones, y uso el machine learning para que tomen mejores decisiones. Estudiante del Máster MUIT, intensificación en Machine Learning, en la ETSIT-UPM.",
+      "Soy José Carlos Tenreiro. Me interesan los sistemas de radar, sensado y comunicaciones, y uso el machine learning para que tomen mejores decisiones. Estudio el Máster MUIT (intensificación en Machine Learning) en la ETSIT‑UPM, tras cursar la intensificación en Sistemas de Telecomunicación en el grado.",
     ctaWork: "Ver proyectos",
     ctaCv: "Descargar CV",
     readouts: [
       { label: "Nota del TFG", value: "10", suffix: "/10" },
-      { label: "Acierto @ 18 dB", value: "90,3", suffix: " %" },
+      { label: "GPA · ETSIT-UPM", value: "3,1", suffix: "/4" },
       { label: "Erasmus+", text: "Łódź · 2025–26" },
       { label: "Busco", text: "Prácticas en ML" },
     ],

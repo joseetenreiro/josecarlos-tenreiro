@@ -22,9 +22,7 @@ export default async function HomePage() {
         <div className="wrap hero__inner">
           <div className="label"><b>●</b> {t.home.eyebrow}</div>
           <h1>
-            {t.home.titleLine1}
-            <br />
-            <span>{t.home.titleLine2}</span>
+            {t.home.titleLine1} <span>{t.home.titleLine2}</span>
           </h1>
           <p className="hero__lede">{t.home.lede}</p>
           <div className="cta">

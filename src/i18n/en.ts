@@ -14,16 +14,16 @@ export const en = {
     language: "Language",
   },
   home: {
-    eyebrow: "Telecom engineer · Radar & ML · Madrid",
-    titleLine1: "Signals in.",
-    titleLine2: "Decisions out.",
+    eyebrow: "From the antenna to the decision · Madrid",
+    titleLine1: "Telecom engineer.",
+    titleLine2: "Radar & machine learning.",
     lede:
-      "I'm José Carlos Tenreiro. I work on radar, sensing and communication systems, and use machine learning to help them make better decisions. MUIT master's student, machine learning track, at ETSIT-UPM.",
+      "I'm José Carlos Tenreiro. I'm interested in radar, sensing and communication systems, and I use machine learning to help them make better decisions. MUIT master's student (machine learning track) at ETSIT‑UPM, after following the telecommunication systems track in my bachelor's.",
     ctaWork: "See projects",
     ctaCv: "Download CV",
     readouts: [
       { label: "Thesis grade", value: "10", suffix: "/10" },
-      { label: "Accuracy @ 18 dB", value: "90.3", suffix: " %" },
+      { label: "GPA · ETSIT-UPM", value: "3.1", suffix: "/4" },
       { label: "Erasmus+", text: "Łódź · 2025–26" },
       { label: "Open to", text: "ML internship" },
     ],
