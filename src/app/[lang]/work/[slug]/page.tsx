@@ -60,34 +60,19 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
 
-  // Ficha con año, estado, contexto y equipo o tutores. En escritorio va a la
-  // derecha del título; en móvil, debajo del vídeo para que este aparezca antes.
-  const side = (
-    <>
-      <dl className="case-facts">
-        <div><dt>{p.year}</dt><dd>{project.year}</dd></div>
-        <div>
-          <dt>{p.status}</dt>
-          <dd className={project.status === "in-progress" ? "is-wip" : "is-done"}>
-            {project.status === "in-progress" ? p.statusWip : p.statusDone}
-          </dd>
-        </div>
-        <div className="case-facts__wide"><dt>{p.role}</dt><dd>{project.role[locale]}</dd></div>
-      </dl>
-      {project.credits && (
-        <div className="case-people">
-          <h2 className="label">{project.creditsLabel === "team" ? p.team : p.supervisors}</h2>
-          <ul>
-            {project.credits.map((c) => (
-              <li key={c.name}>
-                <strong>{c.name}</strong>
-                <span>{c.role[locale]}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </>
+  // Equipo o tutores: en una ficha debajo del vídeo y de la franja de datos.
+  const people = project.credits && (
+    <div className="case-people">
+      <h2 className="label">{project.creditsLabel === "team" ? p.team : p.supervisors}</h2>
+      <ul>
+        {project.credits.map((c) => (
+          <li key={c.name}>
+            <strong>{c.name}</strong>
+            <span>{c.role[locale]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 
   return (
@@ -126,7 +111,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
           )}
         </div>
 
-        <aside className="panel case-hero__side case-side--desktop">{side}</aside>
       </header>
 
       <section className="wrap case-video" aria-label={p.intro}>
@@ -146,11 +130,23 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
             </div>
           </div>
         )}
+        <dl className="case-facts">
+          <div><dt>{p.year}</dt><dd>{project.year}</dd></div>
+          <div>
+            <dt>{p.status}</dt>
+            <dd className={project.status === "in-progress" ? "is-wip" : "is-done"}>
+              {project.status === "in-progress" ? p.statusWip : p.statusDone}
+            </dd>
+          </div>
+          <div><dt>{p.role}</dt><dd>{project.role[locale]}</dd></div>
+        </dl>
       </section>
 
-      <div className="wrap case-side--mobile">
-        <aside className="panel case-hero__side">{side}</aside>
-      </div>
+      {people && (
+        <div className="wrap case-team">
+          <aside className="panel case-hero__side">{people}</aside>
+        </div>
+      )}
 
       <div className="wrap chapters">
         {project.sections.map((s, i) => (
